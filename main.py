@@ -6,6 +6,9 @@ kalit=os.getenv("API_KEY")
 url='https://api.openweathermap.org/data/2.5/weather'
 parametr={'q':'Tashkent','appid':kalit,'units':'metric'}
 request=get(url,params=parametr,timeout=10)
-print('Status:',request.status_code)
+
+if request.status_code == 200:
+    print("ok")
+
 ob_havo=request.json()
 print(f'{ob_havo["weather"][0]["main"]}{ob_havo["weather"][0]["description"]}{ob_havo["main"]["temp"]}daraja')
